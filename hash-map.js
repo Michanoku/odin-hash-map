@@ -23,14 +23,33 @@ class HashMap {
   } 
 
   set(key, value) {
-    const bucket = this.hash(key);
+    // Find the correct bucket using hash
+    const bucket = (this.hash(key) % this.capacity);
+    // If the bucket exceeds the valid bucket range, throw error
     if (bucket < 0 || bucket >= this.buckets.length) {
       throw new Error("Trying to access index out of bounds");
     }
+    if (this.length() === (this.capacity * this.loadFactor)) {
+      // Double the buckets
+    }
+    // If the bucket is completely empty, create the list for it
     if (!(bucket in this.buckets)) {
       this.buckets[bucket] = new LinkedList();
     }
     this.buckets[bucket].append({ key, value });
+  }
+  
+  length() {
+    // Use reduce to get a count of all keys in all lists
+    const keyCount = this.buckets.reduce((count, list) => {
+      if (list) {
+        // Lists have a size method, so use that
+        return count + list.size();
+      }
+      // If there is no list, return the count
+      return count;
+    }, 0);
+    return keyCount;
   }
 }
 
