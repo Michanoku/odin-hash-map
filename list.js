@@ -6,33 +6,25 @@ class LinkedList {
   }
 
   append(value) {
-    // Create the new node with the value
-    const newNode = new Node(value, null);
-    // Check if the head exists
-    if (this._head) {
-      // Use the tail function to find the tail of the list
-      const tail = this.tail();
-      // Point the tail of the list at the new node, making it the new tail
-      tail.nextNode = newNode;
+    // Check if the key exists
+    const index = this.find(value.key);
+    // If the key exists, update
+    if (index !== null) {
+      this.updateAt(value.value, index);
     } else {
-      // The new node will be the head
-      this._head = newNode;
+      // Create the new node with the value
+      const newNode = new Node(value, null);
+      // Check if the head exists
+      if (this._head) {
+        // Use the tail function to find the tail of the list
+        const tail = this.tail();
+        // Point the tail of the list at the new node, making it the new tail
+        tail.nextNode = newNode;
+      } else {
+        // The new node will be the head
+        this._head = newNode;
+      }
     }
-  }
-
-  prepend(value) {
-    // Create the new node
-    const newNode = new Node(value, null);
-    // If a head exists, point the new node at the current head
-    if (this._head) {
-      newNode.nextNode = this._head;
-    } 
-    // Set the node as the head
-    this._head = newNode;
-  }
-
-  head() {
-    return this._head;
   }
 
   tail() {
@@ -53,6 +45,9 @@ class LinkedList {
   }
 
   toArray(data) {
+    if (data === 'entries') {
+      return this.#toEntriesArrayRec(this._head, new Array(), data);
+    }
     return this.#toArrayRec(this._head, new Array(), data);
   }
 
@@ -71,23 +66,19 @@ class LinkedList {
     return this.#toArrayRec(node.nextNode, array, data);
   }
 
-  toString() {
-    return this.#toStringRec(this._head, '');
-  }
-
-  #toStringRec(node, listString) {
+  #toEntriesArrayRec(node, array) {
     // If the head is null, return error.
     if (!node) {
       return "Error. List has no nodes.";
     }
-    // If the next node does not exist, concat the final string, and return it
+    // If the next node does not exist, push the final key value pair
     if (node.nextNode === null) {
-      listString = listString.concat(`( ${node.value} ) -> null`);
-      return listString;
+      array.push([node.value.key, node.value.value]);
+      return array;
     }
-    // Concat the string and call the function again
-    listString = listString.concat(`( ${node.value} ) -> `);
-    return this.#toStringRec(node.nextNode, listString);
+    // Push the key value pair and call the function again
+    array.push([node.value.key, node.value.value]);
+    return this.#toEntriesArrayRec(node.nextNode, array);
   }
 
   size() {
@@ -107,49 +98,6 @@ class LinkedList {
     return this.#sizeRec(node.nextNode, counter + 1);
   }
 
-  at(index) {
-    // Check for a valid index integer
-    if (!Number.isInteger(index) || index < 0) {
-      return "Error. Not a valid index. Please provide a positive integer."
-    }
-    return this.#atRec(index, this._head);
-  }
-
-  #atRec(index, node) {
-    // If the head is null, return error.
-    if (!node) {
-      return "Error. List has no nodes.";
-    }
-    // If the index is not 0 yet but there is no next node, show error
-    if (index > 0 && node.nextNode === null) {
-      return "Error. No node found. Index higher than list length.";
-    };
-    // If the index is at 0, return the node
-    if (index === 0) {
-      return node;
-    }
-    return this.#atRec(index - 1, node.nextNode);
-  }
-
-  pop() {
-    return this.#popRec(this._head, null)
-  }
-
-  #popRec(node, previous) {
-    // If the head is null, return error.
-    if (!node) {
-      return "Error. List has no nodes.";
-    }
-    // If the current node does not point at anything
-    if (node.nextNode === null) {
-      // Set the previous node nextNode to null
-      previous.nextNode = null;
-      return;
-    }
-    // Otherwise check the next node
-    return this.#popRec(node.nextNode, node);
-  }
-
   contains(key) {
     return this.#containsRec(key, this._head);
   }
@@ -157,7 +105,7 @@ class LinkedList {
   #containsRec(key, node) {
     // If the head is null, return error.
     if (!node) {
-      return "Error. List has no nodes.";
+      return false;
     }
     // If the value was found, return true
     if (node.value.key === key) {
@@ -179,9 +127,9 @@ class LinkedList {
   }
 
   #findRec(key, node, index, returnValue) {
-    // If the head is null, return error.
+    // If the head is null, return null
     if (!node) {
-      return "Error. List has no nodes.";
+      return null;
     }
     // If the value was found, return index
     if (node.value.key === key) {
@@ -194,11 +142,11 @@ class LinkedList {
     return this.#findRec(key, node.nextNode, index + 1, returnValue);
   }
 
-  insertAt(value, index) {
-    return this.#insertAtRec(value, index, this._head, null);
+  updateAt(value, index) {
+    return this.#updateAtRec(value, index, this._head);
   }
 
-  #insertAtRec(value, index, node, previous) {
+  #updateAtRec(value, index, node) {
     // If the head is null, return error.
     if (!node) {
       return "Error. List has no nodes.";
@@ -207,20 +155,19 @@ class LinkedList {
     if (index > 0 && node.nextNode === null) {
       return "Error. Index higher than list length.";
     };
-    // If the index is at 0, add new node, and adjust all pointers
+    // If the index is at 0, update the node
     if (index === 0) {
-      const newNode = new Node(value, node);
-      previous.nextNode = newNode;
+      node.value.value = value;
       return;
     }
-    return this.#insertAtRec(value, index - 1, node.nextNode, node);
+    return this.#updateAtRec(value, index - 1, node.nextNode);
   }
 
   remove(key) {
     // Find the index of the key
     const index = this.find(key);
     // If not found, return false
-    if (!index) {
+    if (index === null) {
       return false;
     } 
     // Remove the item and return true
@@ -243,7 +190,11 @@ class LinkedList {
     };
     // If the index is at 0, add new node, and adjust all pointers
     if (index === 0) {
-      previous.nextNode = node.nextNode;
+      if (previous !== null) {
+        previous.nextNode = node.nextNode;
+      } else {
+        this._head = null;
+      }
       node.nextNode = null;
       return;
     }
