@@ -16,3 +16,5 @@ import { HashMap } from './hash-map.js';
  test.set('lion', 'golden')
 
  console.log(test.length());
+ console.log(test.get('grape'));
+ console.log(test.get('papico'));

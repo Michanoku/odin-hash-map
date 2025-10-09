@@ -47,7 +47,7 @@ class HashMap {
       return null;
     }
     // Lists have a find function, which already returns null if not found
-    return this.buckets[bucket].find(key);
+    return this.buckets[bucket].get(key);
   }
 
   
