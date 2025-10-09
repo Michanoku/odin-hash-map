@@ -50,7 +50,28 @@ class HashMap {
     return this.buckets[bucket].get(key);
   }
 
-  
+  has(key) {
+    // Find the correct bucket using hash
+    const bucket = (this.hash(key) % this.capacity);
+    // If the bucket doesn't exist in the first place
+    if (!(bucket in this.buckets)) {
+      return false
+    }
+    // Lists have a contains function, which already returns false if not found
+    return this.buckets[bucket].contains(key);
+  }
+
+  remove(key) {
+    // Find the correct bucket using hash
+    const bucket = (this.hash(key) % this.capacity);
+    // If the bucket doesn't exist in the first place
+    if (!(bucket in this.buckets)) {
+      return false
+    }
+    // Lists have a removeAt function, which already returns false if not found
+    return this.buckets[bucket].contains(key);
+  }
+
   length() {
     // Use reduce to get a count of all keys in all lists
     const keyCount = this.buckets.reduce((count, list) => {

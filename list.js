@@ -197,6 +197,18 @@ class LinkedList {
     return this.#insertAtRec(value, index - 1, node.nextNode, node);
   }
 
+  remove(key) {
+    // Find the index of the key
+    const index = this.find(key);
+    // If not found, return false
+    if (!index) {
+      return false;
+    } 
+    // Remove the item and return true
+    this.removeAt(index);
+    return true;
+  }
+
   removeAt(index) {
     return this.#removeAtRec(index, this._head, null);
   }
