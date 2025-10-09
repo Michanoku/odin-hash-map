@@ -84,6 +84,12 @@ class HashMap {
     }, 0);
     return keyCount;
   }
+
+  clear() {
+    // Clearing all entries should be as easy as to reset the array
+    this.capacity = 16;
+    this.buckets = new Array(this.capacity);
+  }
 }
 
 export { HashMap }
