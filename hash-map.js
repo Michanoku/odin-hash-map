@@ -90,6 +90,26 @@ class HashMap {
     this.capacity = 16;
     this.buckets = new Array(this.capacity);
   }
+
+  keys() {
+    return this.#getDataRec('key');
+  }
+
+  values() {
+    return this.#getDataRec('value');
+  }
+
+  // Recursively goes through all buckets and gets keys
+  #getDataRec(data) {
+    const dataArray = this.buckets.reduce((array, list) => {
+      if (list) {
+        // Lists have a toArray function to get each array. Concat them together
+        return array.concat(list.toArray(data));
+      }
+      return array;
+    }, []);
+    return dataArray;
+  }
 }
 
 export { HashMap }

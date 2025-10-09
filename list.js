@@ -52,6 +52,25 @@ class LinkedList {
     return this.#tailRec(node.nextNode);
   }
 
+  toArray(data) {
+    return this.#toArrayRec(this._head, new Array(), data);
+  }
+
+  #toArrayRec(node, array, data) {
+    // If the head is null, return error.
+    if (!node) {
+      return "Error. List has no nodes.";
+    }
+    // If the next node does not exist, push the final key or value and return
+    if (node.nextNode === null) {
+      array.push(node.value[data]);
+      return array;
+    }
+    // Push the key or value and call the function again
+    array.push(node.value[data]);
+    return this.#toArrayRec(node.nextNode, array, data);
+  }
+
   toString() {
     return this.#toStringRec(this._head, '');
   }

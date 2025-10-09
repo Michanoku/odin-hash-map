@@ -22,3 +22,5 @@ console.log(test.has('grape')); // true
 console.log(test.has('papico')); // false
 console.log(test.remove('grape')); // true
 console.log(test.remove('papico')); // false
+console.log(test.keys()); // apple, banana, carrot, ....
+console.log(test.values()); // red, yellow, orange
