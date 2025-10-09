@@ -131,44 +131,48 @@ class LinkedList {
     return this.#popRec(node.nextNode, node);
   }
 
-  contains(value) {
-    return this.#containsRec(value, this._head);
+  contains(key) {
+    return this.#containsRec(key, this._head);
   }
 
-  #containsRec(value, node) {
+  #containsRec(key, node) {
     // If the head is null, return error.
     if (!node) {
       return "Error. List has no nodes.";
     }
     // If the value was found, return true
-    if (node.value === value) {
+    if (node.value.key === key) {
       return true;
     }
     // If the end of the list was reached, return false
     if (node.nextNode === null) {
       return false;
     }
-    return this.#containsRec(value, node.nextNode);
+    return this.#containsRec(key, node.nextNode);
   }
 
-  find(value) {
-    return this.#findRec(value, this._head, 0);
+  find(key) {
+    return this.#findRec(key, this._head, 0, 'index');
   }
 
-  #findRec(value, node, index) {
+  get(key) {
+    return this.#findRec(key, this._head, 0, 'value');
+  }
+
+  #findRec(key, node, index, returnValue) {
     // If the head is null, return error.
     if (!node) {
       return "Error. List has no nodes.";
     }
     // If the value was found, return index
-    if (node.value === value) {
-      return index;
+    if (node.value.key === key) {
+      return returnValue === 'index' ? index : node.value.value;
     }
     // If the end of the list was reached, return null
     if (node.nextNode === null) {
       return null;
     }
-    return this.#findRec(value, node.nextNode, index + 1);
+    return this.#findRec(key, node.nextNode, index + 1, returnValue);
   }
 
   insertAt(value, index) {

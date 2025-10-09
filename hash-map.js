@@ -38,6 +38,18 @@ class HashMap {
     }
     this.buckets[bucket].append({ key, value });
   }
+
+  get(key) {
+    // Find the correct bucket using hash
+    const bucket = (this.hash(key) % this.capacity);
+    // If the bucket doesn't exist in the first place
+    if (!(bucket in this.buckets)) {
+      return null;
+    }
+    // Lists have a find function, which already returns null if not found
+    return this.buckets[bucket].find(key);
+  }
+
   
   length() {
     // Use reduce to get a count of all keys in all lists
