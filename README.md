@@ -78,9 +78,9 @@ Doubles the capacity and rehashes all existing entries.
   - `size()`
   - `toArray(dataType)`
 
-  ## Final Thoughts
+## Final Thoughts
 
-  This was a fun project to build. Considering the buckets were encouraged to be linked lists
-  due to collision handling, I decided to reuse the linked list written in the last project and
-  alter it to fit this projects needs, saving time. I stumbled upon some issues that helped
-  me understand the relationships of these data models and how to use them. 
+This was a fun project to build. Considering the buckets were encouraged to be linked lists
+due to collision handling, I decided to reuse the linked list written in the last project and
+alter it to fit this projects needs, saving time. I stumbled upon some issues that helped
+me understand the relationships of these data models and how to use them. 
